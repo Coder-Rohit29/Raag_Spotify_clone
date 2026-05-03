@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mumbattan Music Player | The Kinetic Canvas</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-pink': '#ff88b5',
+                        'brand-blue': '#00e3fd',
+                        'brand-orange': '#ffac52',
+                        'brand-yellow': '#ffe600',
+                        'brand-dark': '#0c0c1f',
+                        'brand-surface': '#141432',
+                        'brand-gray': '#46465c',
+                        'brand-text': '#e5e3ff'
+                    },
+                    fontFamily: {
+                        'headline': ['Epilogue', 'sans-serif'],
+                        'body': ['Plus Jakarta Sans', 'sans-serif'],
+                        'label': ['Space Grotesk', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'comic': '4px 4px 0px 0px #00e3fd',
+                        'comic-pink': '4px 4px 0px 0px #ff88b5',
+                        'comic-panel': '12px 12px 0px 0px rgba(0, 227, 253, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-brand-dark text-brand-text font-body halftone-overlay min-h-screen relative overflow-hidden">
+    
+    <!-- Toast Notification Container -->
+    <div id="toast" class="toast">Message here</div>
+
+    <!-- Main App Container -->
+    <main class="app-container">
+
+        <!-- ==============================================
+             SCREEN: SPLASH (Landing Page)
+             ============================================== -->
+        <section id="screen-splash" class="screen active glitch-bg flex flex-col justify-center items-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-splatter z-0 opacity-60 mix-blend-screen"></div>
+            
+            <div class="z-10 flex flex-col items-center">
+                <!-- Glitching Logo -->
+                <div class="relative mb-6">
+                    <div class="absolute -inset-2 bg-brand-blue rounded-full blur-xl opacity-30 mix-blend-screen animate-pulse"></div>
+                    <div class="w-32 h-32 bg-brand-pink comic-panel-border rounded-full flex items-center justify-center comic-shadow rotate-[-6deg]">
+                        <span class="material-symbols-outlined text-brand-dark" style="font-size: 4rem;">music_note</span>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <h1 class="font-headline text-5xl md:text-6xl text-brand-text font-black text-center tracking-tighter leading-none mb-2 relative comic-shadow-text">
+                    RAAGH
+                </h1>
+                <p class="font-label text-brand-blue text-sm uppercase tracking-widest font-bold rotate-[-2deg]">
+                    The Mumbattan Groove
+                </p>
+
+                <!-- Loading Bar -->
+                <div class="mt-16 w-48 h-2 bg-brand-gray/30 rounded-full overflow-hidden ink-outline">
+                    <div class="h-full bg-gradient-to-r from-brand-pink via-brand-orange to-brand-blue splash-progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-8 left-0 right-0 text-center z-10">
+                <span class="font-label text-[10px] text-brand-text/40 tracking-[0.2em] uppercase">Loading soundscape...</span>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN: LOGIN
+             ============================================== -->
+        <section id="screen-login" class="screen bg-brand-dark flex flex-col relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80')] bg-cover bg-center opacity-10 mix-blend-luminosity z-0"></div>
+            <div class="absolute inset-0 halftone-overlay z-0"></div>
+
+            <div class="flex-1 flex flex-col justify-center p-6 z-10 relative">
+                
+                <!-- Graphic Element -->
+                <div class="absolute -top-12 -right-12 w-48 h-48 bg-brand-blue/20 rounded-full blur-3xl mix-blend-screen"></div>
+                <div class="absolute bottom-1/4 -left-12 w-64 h-64 bg-brand-pink/10 rounded-full blur-3xl mix-blend-screen"></div>
+
+                <div class="mb-10 animate-[fade-in-up_0.6s_ease-out]">
+                    <h1 class="font-headline text-4xl text-brand-text font-black tracking-tight leading-tight mb-2">
+                        Back to the <br> <span class="text-brand-pink comic-shadow-text">Groove.</span>
+                    </h1>
+                    <p class="font-body text-brand-text/70 text-sm">Sign in to sync your Mumbattan vibe.</p>
+                </div>
+
+                <form id="login-form" class="space-y-5 animate-[fade-in-up_0.8s_ease-out]">
+                    <div class="space-y-1 relative group">
+                        <label class="font-label text-xs text-brand-blue font-bold tracking-wider uppercase ml-1">Call Sign / Email</label>
+                        <input type="email" id="login-email" required class="w-full bg-brand-surface/80 border-2 border-brand-gray text-brand-text rounded-xl px-4 py-3.5 outline-none transition-all focus:border-brand-blue focus:bg-brand-surface focus:shadow-comic font-body text-sm" placeholder="spidey@brooklyn.com">
+                    </div>
+
+                    <div class="space-y-1 relative group">
+                        <label class="font-label text-xs text-brand-pink font-bold tracking-wider uppercase ml-1">Passcode</label>
+                        <div class="relative">
+                            <input type="password" id="login-password" required class="w-full bg-brand-surface/80 border-2 border-brand-gray text-brand-text rounded-xl px-4 py-3.5 outline-none transition-all focus:border-brand-pink focus:bg-brand-surface focus:shadow-comic-pink font-body text-sm" placeholder="••••••••">
+                            <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-brand-text/50 hover:text-brand-text material-symbols-outlined text-[20px]">visibility_off</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <a href="#" class="font-label text-[11px] text-brand-text/60 hover:text-brand-blue transition-colors uppercase tracking-wider">Lost your code?</a>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-pink text-brand-dark font-headline font-black text-lg py-4 rounded-xl ink-outline hover:bg-brand-blue transition-colors shadow-comic-pink mt-6 hover:-translate-y-1 active:translate-y-0 relative overflow-hidden group">
+                        <span class="relative z-10">JACK IN</span>
+                        <div class="absolute inset-0 bg-brand-yellow translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
+                    </button>
+                </form>
+
+                <div class="mt-8 text-center animate-[fade-in-up_1s_ease-out]">
+                    <p class="font-body text-sm text-brand-text/60">
+                        New to the grid? 
+                        <a href="#signup" class="text-brand-blue font-bold hover:underline decoration-2 underline-offset-4 ml-1">Join the Noise</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN: SIGNUP
+             ============================================== -->
+        <section id="screen-signup" class="screen bg-brand-dark flex flex-col relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550684376-efcbd6e3f031?auto=format&fit=crop&w=600&q=80')] bg-cover bg-center opacity-10 mix-blend-luminosity z-0"></div>
+            <div class="absolute inset-0 halftone-overlay z-0"></div>
+
+            <div class="flex-1 flex flex-col p-6 z-10 overflow-y-auto no-scrollbar">
+                
+                <button onclick="window.location.hash='#login'" class="w-10 h-10 rounded-full bg-brand-surface/80 border border-brand-gray/50 flex items-center justify-center text-brand-text/80 hover:text-brand-pink transition-colors mb-6 backdrop-blur-md">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+
+                <div class="mb-8">
+                    <h1 class="font-headline text-4xl text-brand-text font-black tracking-tight leading-tight mb-2">
+                        Join the <br> <span class="text-brand-yellow comic-shadow-text">Noise.</span>
+                    </h1>
+                    <p class="font-body text-brand-text/70 text-sm">Create your Mumbattan sonic identity.</p>
+                </div>
+
+                <form id="signup-form" class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="font-label text-[10px] text-brand-blue font-bold tracking-wider uppercase ml-1">Alias (Username)</label>
+                        <input type="text" id="signup-name" required class="w-full bg-brand-surface/80 border-2 border-brand-gray text-brand-text rounded-xl px-4 py-3 outline-none transition-all focus:border-brand-blue focus:bg-brand-surface focus:shadow-comic font-body text-sm" placeholder="WebSlinger99">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="font-label text-[10px] text-brand-pink font-bold tracking-wider uppercase ml-1">Comms Link (Email)</label>
+                        <input type="email" id="signup-email" required class="w-full bg-brand-surface/80 border-2 border-brand-gray text-brand-text rounded-xl px-4 py-3 outline-none transition-all focus:border-brand-pink focus:bg-brand-surface focus:shadow-comic-pink font-body text-sm" placeholder="miles@visions.edu">
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="font-label text-[10px] text-brand-yellow font-bold tracking-wider uppercase ml-1">Passcode</label>
+                        <input type="password" id="signup-password" required class="w-full bg-brand-surface/80 border-2 border-brand-gray text-brand-text rounded-xl px-4 py-3 outline-none transition-all focus:border-brand-yellow focus:bg-brand-surface font-body text-sm" placeholder="••••••••" style="box-shadow: focus: 4px 4px 0px 0px #ffe600;">
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-blue text-brand-dark font-headline font-black text-lg py-4 rounded-xl ink-outline hover:bg-brand-pink transition-colors shadow-comic mt-6 relative overflow-hidden group">
+                        <span class="relative z-10">INITIALIZE</span>
+                    </button>
+                </form>
+
+                <div class="mt-8 text-center pb-8">
+                    <p class="font-body text-sm text-brand-text/60">
+                        Already hooked in? 
+                        <a href="#login" class="text-brand-pink font-bold hover:underline decoration-2 underline-offset-4 ml-1">Return</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN: HOME
+             ============================================== -->
+        <section id="screen-home" class="screen flex flex-col relative overflow-hidden pb-24">
+            
+            <!-- Top App Bar -->
+            <header class="px-6 py-4 flex items-center justify-between sticky top-0 z-30 bg-brand-dark/90 backdrop-blur-md border-b border-brand-gray/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand-pink rounded-full ink-outline comic-shadow flex items-center justify-center overflow-hidden">
+                        <img id="user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="font-label text-[10px] text-brand-blue uppercase tracking-widest font-bold">Logged in as</p>
+                        <h2 id="user-greeting" class="font-headline font-black text-brand-text text-lg leading-none mt-0.5">Spider_1999</h2>
+                    </div>
+                </div>
+                <button onclick="app.auth.logout()" class="w-10 h-10 rounded-full border border-brand-gray/50 flex items-center justify-center text-brand-text/70 hover:text-brand-pink hover:border-brand-pink transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">logout</span>
+                </button>
+            </header>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto no-scrollbar p-6 space-y-8 pb-32">
+                
+                <!-- Daily Drop Sticker -->
+                <div class="bg-brand-yellow ink-outline sticker-shadow sticker-rotate-left p-4 rounded-xl flex items-center justify-between relative overflow-hidden">
+                    <div class="absolute right-[-20px] top-[-20px] text-brand-dark/10 opacity-20 transform rotate-12 pointer-events-none">
+                        <span class="material-symbols-outlined" style="font-size: 120px;">local_fire_department</span>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="font-headline font-black text-brand-dark text-2xl uppercase leading-none">New Drop!</h3>
+                        <p class="font-label font-bold text-brand-dark/70 text-xs mt-1">Spider-Verse Official Score</p>
+                    </div>
+                    <button onclick="app.player.playPlaylist('spider-verse')" class="w-12 h-12 bg-brand-dark text-brand-yellow rounded-full flex items-center justify-center hover:scale-110 transition-transform z-10 ink-outline">
+                        <span class="material-symbols-outlined">play_arrow</span>
+                    </button>
+                </div>
+
+                <!-- Recent Grid -->
+                <section>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-headline font-black text-xl text-brand-text tracking-tight flex items-center gap-2">
+                            <span class="w-2 h-6 bg-brand-blue rounded-sm inline-block comic-skew"></span>
+                            On Repeat
+                        </h3>
+                    </div>
+                    <div id="recent-grid" class="grid grid-cols-2 gap-4">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Mixed for you -->
+                <section>
+                    <h3 class="font-headline font-black text-xl text-brand-text tracking-tight mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-brand-pink rounded-sm inline-block comic-skew"></span>
+                        Mixed for You
+                    </h3>
+                    <div class="flex overflow-x-auto gap-4 pb-4 no-scrollbar -mx-6 px-6 snap-x">
+                        
+                        <!-- Mix Card 1 -->
+                        <div class="min-w-[160px] snap-start group cursor-pointer" onclick="app.player.playPlaylist('mix-1')">
+                            <div class="w-40 h-40 bg-brand-surface rounded-2xl ink-outline overflow-hidden relative mb-3 group-hover:comic-shadow transition-shadow">
+                                <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80" alt="Mix 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+                                <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-brand-blue text-brand-dark px-2 py-1 rounded-md ink-outline font-label text-[10px] font-bold uppercase">
+                                    <span class="material-symbols-outlined text-[14px]">auto_awesome</span> Vibe
+                                </div>
+                            </div>
+                            <h4 class="font-headline font-bold text-sm text-brand-text truncate">Neon Streets</h4>
+                            <p class="font-body text-xs text-brand-text/50 truncate mt-0.5">Synthwave & Cyber</p>
+                        </div>
+
+                        <!-- Mix Card 2 -->
+                        <div class="min-w-[160px] snap-start group cursor-pointer" onclick="app.player.playPlaylist('mix-2')">
+                            <div class="w-40 h-40 bg-brand-surface rounded-2xl ink-outline overflow-hidden relative mb-3 group-hover:comic-shadow-pink transition-shadow">
+                                <img src="https://images.unsplash.com/photo-1493225457124-a1a2a5f5f9af?auto=format&fit=crop&w=300&q=80" alt="Mix 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 grayscale group-hover:grayscale-0">
+                                <div class="absolute inset-0 bg-brand-pink/20 mix-blend-color"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent opacity-80"></div>
+                                <div class="absolute bottom-3 left-3 flex items-center gap-1 bg-brand-pink text-brand-dark px-2 py-1 rounded-md ink-outline font-label text-[10px] font-bold uppercase">
+                                    <span class="material-symbols-outlined text-[14px]">local_fire_department</span> Hype
+                                </div>
+                            </div>
+                            <h4 class="font-headline font-bold text-sm text-brand-text truncate">Brooklyn Drill</h4>
+                            <p class="font-body text-xs text-brand-text/50 truncate mt-0.5">Heavy Beats</p>
+                        </div>
+                        
+                    </div>
+                </section>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN: SEARCH
+             ============================================== -->
+        <section id="screen-search" class="screen flex flex-col relative overflow-hidden pb-24">
+            
+            <header class="px-6 pt-6 pb-2 sticky top-0 z-30 bg-brand-dark/90 backdrop-blur-md">
+                <h2 class="font-headline font-black text-3xl text-brand-text mb-4 comic-shadow-text">Discover.</h2>
+                
+                <!-- Search Bar -->
+                <div class="relative">
+                    <input type="text" id="search-input" class="w-full bg-brand-surface border-2 border-brand-gray text-brand-text rounded-2xl pl-12 pr-4 py-4 outline-none transition-all focus:border-brand-blue focus:shadow-comic font-body" placeholder="Artists, tracks, vibes...">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-brand-text/50">search</span>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto no-scrollbar p-6">
+                
+                <!-- Search Results (hidden by default) -->
+                <div id="search-results" class="hidden mb-8">
+                    <h3 class="font-label text-xs text-brand-pink uppercase tracking-widest font-bold mb-4">Results</h3>
+                    <div id="search-results-list" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Explore Grid -->
+                <div id="search-explore">
+                    <h3 class="font-label text-xs text-brand-blue uppercase tracking-widest font-bold mb-4">Explore Genres</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        
+                        <div class="bg-gradient-to-br from-brand-pink to-purple-600 h-28 rounded-xl ink-outline p-3 relative overflow-hidden group cursor-pointer" onclick="document.getElementById('search-input').value='hip hop'; document.getElementById('search-input').dispatchEvent(new Event('input'))">
+                            <h4 class="font-headline font-black text-lg text-white relative z-10 group-hover:scale-110 transition-transform origin-top-left">Hip Hop</h4>
+                            <div class="absolute -right-4 -bottom-4 w-20 h-20 bg-black/20 rounded-full blur-xl"></div>
+                            <span class="material-symbols-outlined absolute bottom-2 right-2 text-white/30 text-4xl transform rotate-12 group-hover:rotate-0 transition-transform">album</span>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-brand-blue to-teal-600 h-28 rounded-xl ink-outline p-3 relative overflow-hidden group cursor-pointer" onclick="document.getElementById('search-input').value='electronic'; document.getElementById('search-input').dispatchEvent(new Event('input'))">
+                            <h4 class="font-headline font-black text-lg text-brand-dark relative z-10 group-hover:scale-110 transition-transform origin-top-left">Electronic</h4>
+                            <span class="material-symbols-outlined absolute bottom-2 right-2 text-brand-dark/30 text-4xl transform -rotate-12 group-hover:rotate-0 transition-transform">headphones</span>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-brand-yellow to-orange-500 h-28 rounded-xl ink-outline p-3 relative overflow-hidden group cursor-pointer" onclick="document.getElementById('search-input').value='lofi'; document.getElementById('search-input').dispatchEvent(new Event('input'))">
+                            <h4 class="font-headline font-black text-lg text-brand-dark relative z-10 group-hover:scale-110 transition-transform origin-top-left">Lo-Fi</h4>
+                            <span class="material-symbols-outlined absolute bottom-2 right-2 text-brand-dark/30 text-4xl transform rotate-6 group-hover:rotate-0 transition-transform">coffee</span>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-gray-700 to-brand-dark h-28 rounded-xl ink-outline p-3 relative overflow-hidden group cursor-pointer" onclick="document.getElementById('search-input').value='rock'; document.getElementById('search-input').dispatchEvent(new Event('input'))">
+                            <h4 class="font-headline font-black text-lg text-white relative z-10 group-hover:scale-110 transition-transform origin-top-left">Rock</h4>
+                            <span class="material-symbols-outlined absolute bottom-2 right-2 text-white/30 text-4xl transform -rotate-6 group-hover:rotate-0 transition-transform">electric_bolt</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN: PLAYLIST
+             ============================================== -->
+        <section id="screen-playlist" class="screen flex flex-col relative overflow-hidden pb-24">
+            
+            <header class="h-64 relative shrink-0">
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80')] bg-cover bg-center z-0"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/80 to-transparent z-10"></div>
+                <div class="absolute inset-0 halftone-overlay z-10 mix-blend-overlay opacity-50"></div>
+                
+                <div class="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-20">
+                    <button onclick="window.location.hash='#home'" class="w-10 h-10 rounded-full bg-brand-dark/50 backdrop-blur-md border border-brand-gray/50 flex items-center justify-center text-brand-text hover:text-brand-pink transition-colors">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <button class="w-10 h-10 rounded-full bg-brand-dark/50 backdrop-blur-md border border-brand-gray/50 flex items-center justify-center text-brand-text hover:text-brand-blue transition-colors">
+                        <span class="material-symbols-outlined">more_vert</span>
+                    </button>
+                </div>
+
+                <div class="absolute bottom-6 left-6 right-6 z-20 flex items-end justify-between">
+                    <div>
+                        <div class="bg-brand-pink text-brand-dark inline-block px-2 py-0.5 rounded font-label text-[10px] font-bold uppercase ink-outline mb-2 comic-skew">Official Playlist</div>
+                        <h1 class="font-headline font-black text-4xl text-brand-text leading-none shadow-black drop-shadow-md">Midnight<br>Run.</h1>
+                        <p class="font-body text-xs text-brand-text/70 mt-2">12 tracks • 45 mins</p>
+                    </div>
+                    
+                    <button onclick="app.player.playPlaylist('midnight-run')" class="w-16 h-16 bg-brand-blue rounded-full ink-outline comic-shadow flex items-center justify-center text-brand-dark hover:bg-brand-yellow hover:scale-105 transition-all">
+                        <span class="material-symbols-outlined" style="font-size: 32px;">play_arrow</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto no-scrollbar px-6 py-2">
+                <div class="flex items-center gap-4 mb-6 sticky top-0 bg-brand-dark/95 backdrop-blur py-2 z-10 border-b border-brand-gray/20">
+                    <button class="flex items-center gap-1 font-label text-xs font-bold text-brand-text/50 hover:text-brand-text uppercase transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">shuffle</span> Shuffle
+                    </button>
+                    <button class="flex items-center gap-1 font-label text-xs font-bold text-brand-text/50 hover:text-brand-text uppercase transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">download</span> Save
+                    </button>
+                </div>
+
+                <div id="playlist-tracks" class="space-y-2 pb-8">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN: NOW PLAYING
+             ============================================== -->
+        <section id="screen-now-playing" class="screen bg-brand-dark flex flex-col relative overflow-hidden z-[60]">
+            <!-- Dynamic Background -->
+            <div id="np-bg" class="absolute inset-0 bg-cover bg-center opacity-20 blur-2xl z-0 transition-all duration-700"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-dark/80 to-brand-dark z-0"></div>
+            <div class="absolute inset-0 halftone-overlay z-0 mix-blend-overlay"></div>
+
+            <!-- Top Bar -->
+            <header class="p-6 flex items-center justify-between z-10 relative">
+                <button onclick="window.history.back()" class="w-10 h-10 flex items-center justify-center text-brand-text/80 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">expand_more</span>
+                </button>
+                <div class="text-center">
+                    <p class="font-label text-[10px] text-brand-pink uppercase tracking-[0.2em] font-bold">Now Playing</p>
+                    <p id="np-context" class="font-body text-xs text-brand-text/60 mt-0.5">Playlist • Midnight Run</p>
+                </div>
+                <button onclick="window.location.hash='#equalizer'" class="w-10 h-10 flex items-center justify-center text-brand-text/80 hover:text-brand-blue transition-colors">
+                    <span class="material-symbols-outlined">tune</span>
+                </button>
+            </header>
+
+            <!-- Album Art Area -->
+            <div class="flex-1 flex flex-col items-center justify-center px-8 z-10 relative perspective-1000">
+                <!-- Record Underneath -->
+                <div class="absolute w-64 h-64 bg-black rounded-full border-4 border-brand-gray/30 flex items-center justify-center translate-x-8 shadow-2xl transition-transform duration-1000" id="np-record">
+                    <div class="w-1/3 h-1/3 bg-brand-pink rounded-full border border-black/50"></div>
+                    <div class="absolute w-4 h-4 bg-brand-dark rounded-full border border-gray-600"></div>
+                </div>
+
+                <!-- Cover Art -->
+                <div class="w-72 h-72 rounded-2xl ink-outline comic-panel-shadow overflow-hidden relative z-10 group bg-brand-surface transform transition-transform duration-500 hover:-translate-y-2">
+                    <img id="np-cover" src="" alt="Album Cover" class="w-full h-full object-cover transition-transform duration-[10s] group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    
+                    <!-- Lyrics Button overlay -->
+                    <button onclick="window.location.hash='#lyrics'" class="absolute bottom-3 right-3 bg-brand-dark/60 backdrop-blur border border-brand-text/20 text-brand-text px-3 py-1.5 rounded-lg font-label text-[10px] font-bold uppercase hover:bg-brand-pink hover:text-brand-dark transition-colors ink-outline opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0">
+                        Lyrics
+                    </button>
+                </div>
+            </div>
+
+            <!-- Track Info & Controls -->
+            <div class="px-8 pb-10 z-10 relative">
+                
+                <div class="flex items-start justify-between mb-6">
+                    <div class="flex-1 pr-4">
+                        <h2 id="np-title" class="font-headline font-black text-2xl text-brand-text truncate drop-shadow-md">Track Title</h2>
+                        <p id="np-artist" class="font-body text-brand-text/70 text-sm mt-1 truncate">Artist Name</p>
+                    </div>
+                    <button id="np-like-btn" class="w-10 h-10 flex items-center justify-center text-brand-text/50 hover:text-brand-pink transition-colors mt-1 shrink-0">
+                        <span class="material-symbols-outlined text-[28px]">favorite</span>
+                    </button>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mb-8">
+                    <input type="range" id="np-progress" class="progress-track w-full" value="0" min="0" max="100" step="0.1">
+                    <div class="flex justify-between mt-2 font-label text-[10px] text-brand-text/50 font-bold">
+                        <span id="np-time-current">0:00</span>
+                        <span id="np-time-total">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Main Controls -->
+                <div class="flex items-center justify-between">
+                    <button id="np-shuffle-btn" class="w-12 h-12 flex items-center justify-center text-brand-text/50 hover:text-brand-blue transition-colors">
+                        <span class="material-symbols-outlined">shuffle</span>
+                    </button>
+                    
+                    <button id="np-prev-btn" class="w-12 h-12 flex items-center justify-center text-brand-text hover:text-brand-pink transition-colors">
+                        <span class="material-symbols-outlined text-[32px]">skip_previous</span>
+                    </button>
+                    
+                    <button id="np-play-btn" class="w-20 h-20 bg-brand-pink text-brand-dark rounded-full ink-outline comic-shadow flex items-center justify-center hover:bg-brand-blue hover:scale-105 transition-all active:scale-95 active:shadow-none translate-y-0 active:translate-y-1">
+                        <span class="material-symbols-outlined" style="font-size: 40px;">play_arrow</span>
+                    </button>
+                    
+                    <button id="np-next-btn" class="w-12 h-12 flex items-center justify-center text-brand-text hover:text-brand-pink transition-colors">
+                        <span class="material-symbols-outlined text-[32px]">skip_next</span>
+                    </button>
+                    
+                    <button id="np-repeat-btn" class="w-12 h-12 flex items-center justify-center text-brand-text/50 hover:text-brand-blue transition-colors">
+                        <span class="material-symbols-outlined">repeat</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN: LYRICS
+             ============================================== -->
+        <section id="screen-lyrics" class="screen bg-brand-pink flex flex-col relative overflow-hidden z-[70]">
+            <!-- Animated Background -->
+            <div class="absolute inset-0 ink-splatter opacity-20"></div>
+            <div class="absolute inset-0 halftone-dot-overlay opacity-30"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-transparent to-brand-dark/90 z-0"></div>
+
+            <header class="p-6 flex items-center justify-between z-10 relative">
+                <button onclick="window.history.back()" class="w-10 h-10 rounded-full bg-brand-dark/50 backdrop-blur border border-brand-pink/30 flex items-center justify-center text-brand-text hover:text-brand-pink transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+                <p class="font-label text-xs text-brand-dark font-bold uppercase tracking-widest bg-brand-pink/80 px-3 py-1 rounded-full border border-brand-dark">Lyrics</p>
+                <div class="w-10 h-10"></div> <!-- Spacer -->
+            </header>
+
+            <!-- Scrolling Lyrics Area -->
+            <div class="flex-1 relative z-10 flex flex-col justify-center px-8 py-10 lyrics-gradient-mask">
+                <div id="lyrics-container" class="space-y-6 transition-transform duration-500 ease-out text-center">
+                    <!-- Populated by JS -->
+                    <p class="font-headline font-bold text-2xl text-brand-dark/50 transition-all duration-300">Searching for words...</p>
+                    <p class="font-headline font-black text-4xl text-brand-text drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] scale-110 origin-center transition-all duration-300">Lost in the Mumbattan groove.</p>
+                    <p class="font-headline font-bold text-2xl text-brand-dark/50 transition-all duration-300">Yeah, we ride at night.</p>
+                </div>
+            </div>
+
+            <!-- Mini Controls Overlay -->
+            <div class="p-6 z-10 relative bg-brand-dark/40 backdrop-blur-md border-t border-white/10">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 id="lyrics-title" class="font-headline font-bold text-brand-text text-sm">Track</h3>
+                        <p id="lyrics-artist" class="font-body text-xs text-brand-text/60">Artist</p>
+                    </div>
+                    <button id="lyrics-play-btn" class="w-12 h-12 bg-white text-brand-dark rounded-full flex items-center justify-center hover:scale-105 transition-transform ink-outline">
+                        <span class="material-symbols-outlined">pause</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             SCREEN: EQUALIZER
+             ============================================== -->
+        <section id="screen-equalizer" class="screen bg-brand-dark flex flex-col relative overflow-hidden z-[70]">
+            <div class="absolute inset-0 halftone-overlay opacity-30 z-0"></div>
+            
+            <header class="p-6 flex items-center justify-between z-10 relative border-b border-brand-gray/20">
+                <button onclick="window.history.back()" class="w-10 h-10 flex items-center justify-center text-brand-text/80 hover:text-brand-blue transition-colors">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <h1 class="font-headline font-black text-xl text-brand-text tracking-widest uppercase">Sound <span class="text-brand-blue">Lab</span></h1>
+                <button id="eq-reset-btn" class="font-label text-[10px] text-brand-pink uppercase tracking-wider font-bold hover:text-brand-text transition-colors border border-brand-pink/30 px-2 py-1 rounded">Reset</button>
+            </header>
+
+            <div class="flex-1 flex flex-col p-6 z-10 relative overflow-y-auto no-scrollbar">
+                
+                <!-- Presets -->
+                <div class="mb-8">
+                    <p class="font-label text-xs text-brand-text/50 uppercase tracking-widest font-bold mb-3">Presets</p>
+                    <div class="flex overflow-x-auto gap-3 pb-2 no-scrollbar -mx-6 px-6">
+                        <button class="eq-preset-btn active shrink-0 px-4 py-2 rounded-lg border-2 border-brand-blue bg-brand-blue/10 text-brand-blue font-label text-xs font-bold uppercase transition-colors" data-preset="flat">Flat</button>
+                        <button class="eq-preset-btn shrink-0 px-4 py-2 rounded-lg border-2 border-brand-gray bg-brand-surface text-brand-text/70 font-label text-xs font-bold uppercase hover:border-brand-text transition-colors" data-preset="bass">Bass Boost</button>
+                        <button class="eq-preset-btn shrink-0 px-4 py-2 rounded-lg border-2 border-brand-gray bg-brand-surface text-brand-text/70 font-label text-xs font-bold uppercase hover:border-brand-text transition-colors" data-preset="vocal">Vocal</button>
+                        <button class="eq-preset-btn shrink-0 px-4 py-2 rounded-lg border-2 border-brand-gray bg-brand-surface text-brand-text/70 font-label text-xs font-bold uppercase hover:border-brand-text transition-colors" data-preset="electronic">Electronic</button>
+                    </div>
+                </div>
+
+                <!-- Sliders Area -->
+                <div class="flex-1 bg-brand-surface/50 border border-brand-gray/30 rounded-2xl p-4 flex flex-col relative overflow-hidden backdrop-blur-sm">
+                    <!-- Grid Lines Background -->
+                    <div class="absolute inset-0 flex flex-col justify-between py-10 pointer-events-none opacity-10">
+                        <div class="w-full h-px bg-white"></div>
+                        <div class="w-full h-px bg-white"></div>
+                        <div class="w-full h-px bg-brand-blue"></div>
+                        <div class="w-full h-px bg-white"></div>
+                        <div class="w-full h-px bg-white"></div>
+                    </div>
+
+                    <div class="flex-1 flex justify-between items-stretch py-6 z-10 relative" id="eq-sliders-container">
+                        <!-- 60Hz -->
+                        <div class="flex flex-col items-center h-full group">
+                            <span class="font-label text-[10px] text-brand-text/40 mb-2 font-bold">+12</span>
+                            <div class="flex-1 relative flex justify-center py-2">
+                                <input type="range" class="eq-slider" min="-12" max="12" step="1" value="0" data-band="0">
+                            </div>
+                            <span class="font-label text-[10px] text-brand-text/40 mt-2 font-bold">-12</span>
+                            <span class="font-label text-[11px] text-brand-orange mt-2 font-bold">60</span>
+                        </div>
+                        <!-- 230Hz -->
+                        <div class="flex flex-col items-center h-full group">
+                            <span class="font-label text-[10px] text-brand-text/40 mb-2 font-bold">+12</span>
+                            <div class="flex-1 relative flex justify-center py-2">
+                                <input type="range" class="eq-slider" min="-12" max="12" step="1" value="0" data-band="1">
+                            </div>
+                            <span class="font-label text-[10px] text-brand-text/40 mt-2 font-bold">-12</span>
+                            <span class="font-label text-[11px] text-brand-orange mt-2 font-bold">230</span>
+                        </div>
+                        <!-- 910Hz -->
+                        <div class="flex flex-col items-center h-full group">
+                            <span class="font-label text-[10px] text-brand-text/40 mb-2 font-bold">+12</span>
+                            <div class="flex-1 relative flex justify-center py-2">
+                                <input type="range" class="eq-slider" min="-12" max="12" step="1" value="0" data-band="2">
+                            </div>
+                            <span class="font-label text-[10px] text-brand-text/40 mt-2 font-bold">-12</span>
+                            <span class="font-label text-[11px] text-brand-orange mt-2 font-bold">910</span>
+                        </div>
+                        <!-- 3.6kHz -->
+                        <div class="flex flex-col items-center h-full group">
+                            <span class="font-label text-[10px] text-brand-text/40 mb-2 font-bold">+12</span>
+                            <div class="flex-1 relative flex justify-center py-2">
+                                <input type="range" class="eq-slider" min="-12" max="12" step="1" value="0" data-band="3">
+                            </div>
+                            <span class="font-label text-[10px] text-brand-text/40 mt-2 font-bold">-12</span>
+                            <span class="font-label text-[11px] text-brand-orange mt-2 font-bold">3.6k</span>
+                        </div>
+                        <!-- 14kHz -->
+                        <div class="flex flex-col items-center h-full group">
+                            <span class="font-label text-[10px] text-brand-text/40 mb-2 font-bold">+12</span>
+                            <div class="flex-1 relative flex justify-center py-2">
+                                <input type="range" class="eq-slider" min="-12" max="12" step="1" value="0" data-band="4">
+                            </div>
+                            <span class="font-label text-[10px] text-brand-text/40 mt-2 font-bold">-12</span>
+                            <span class="font-label text-[11px] text-brand-orange mt-2 font-bold">14k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Volume / Effects -->
+                <div class="mt-6 space-y-4">
+                    <div class="bg-brand-surface rounded-xl p-4 flex items-center justify-between border border-brand-gray/30">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-brand-blue">surround_sound</span>
+                            <span class="font-label text-xs uppercase tracking-wider font-bold">Spatial Audio</span>
+                        </div>
+                        <!-- Toggle -->
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="spatial-toggle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-brand-gray rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-blue"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================
+             GLOBAL COMPONENTS
+             ============================================== -->
+             
+        <!-- Mini Player (visible on Home, Search, Playlist) -->
+        <div id="mini-player" class="group cursor-pointer flex items-center gap-3" onclick="if(event.target.tagName !== 'BUTTON' && event.target.tagName !== 'SPAN') window.location.hash='#now-playing'">
+            <!-- Waveform indicator -->
+            <div id="mini-waveform" class="absolute -top-3 right-4 flex items-end gap-0.5 h-6 opacity-0 transition-opacity">
+                <div class="w-1 h-[20%] bg-brand-pink rounded-t waveform-bar"></div>
+                <div class="w-1 h-[40%] bg-brand-blue rounded-t waveform-bar"></div>
+                <div class="w-1 h-[70%] bg-brand-yellow rounded-t waveform-bar"></div>
+                <div class="w-1 h-[30%] bg-brand-orange rounded-t waveform-bar"></div>
+            </div>
+
+            <div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 ink-outline border-brand-dark bg-brand-surface">
+                <img id="mini-cover" src="" alt="Cover" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="flex-1 min-w-0">
+                <h4 id="mini-title" class="font-headline font-bold text-sm text-brand-text truncate">Not Playing</h4>
+                <p id="mini-artist" class="font-body text-xs text-brand-text/60 truncate">--</p>
+            </div>
+            
+            <button id="mini-play-btn" class="w-10 h-10 flex items-center justify-center text-brand-text hover:text-brand-pink transition-colors shrink-0 bg-brand-dark/50 rounded-full ink-outline">
+                <span class="material-symbols-outlined text-[24px]">play_arrow</span>
+            </button>
+            <button id="mini-next-btn" class="w-10 h-10 flex items-center justify-center text-brand-text hover:text-brand-blue transition-colors shrink-0">
+                <span class="material-symbols-outlined text-[20px]">skip_next</span>
+            </button>
+
+            <div id="mini-progress-bar" class="mini-progress" style="width: 0%;"></div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav id="bottom-nav" class="flex justify-around items-end">
+            <a href="#home" class="nav-btn active" data-target="screen-home">
+                <span class="material-symbols-outlined text-[24px] mb-1">home</span>
+                <span class="nav-label">Home</span>
+            </a>
+            <a href="#search" class="nav-btn" data-target="screen-search">
+                <span class="material-symbols-outlined text-[24px] mb-1">search</span>
+                <span class="nav-label">Search</span>
+            </a>
+            <a href="#playlist" class="nav-btn" data-target="screen-playlist">
+                <span class="material-symbols-outlined text-[24px] mb-1">library_music</span>
+                <span class="nav-label">Library</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
